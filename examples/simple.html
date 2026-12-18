@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>site-visual-editor · 最简示例</title>
+<style>
+  body{ font-family:-apple-system,"Segoe UI",sans-serif; max-width:680px; margin:60px auto; padding:0 20px; color:#1f2937; }
+  h1{ font-size:32px; font-weight:800; margin-bottom:8px; }
+  p.lead{ font-size:18px; color:#6b7280; margin-bottom:24px; line-height:1.6; }
+  .cta{ display:inline-block; background:#DC002F; color:#fff; padding:12px 28px; border-radius:6px; font-weight:600; text-decoration:none; }
+  footer{ margin-top:80px; padding-top:20px; border-top:1px solid #e5e7eb; color:#9ca3af; font-size:13px; }
+  .box{ background:#f9fafb; padding:20px; border-radius:8px; margin:20px 0; }
+  code{ background:#f3f4f6; padding:2px 6px; border-radius:3px; font-size:13px; }
+</style>
+</head>
+<body>
+
+<h1 class="hero-title">👋 Hello World</h1>
+<p class="lead">这是一个用 <strong>site-visual-editor</strong> 驱动的示例页面。点哪里改哪里！</p>
+<a href="#" class="cta">🚀 开始体验</a>
+
+<div class="box">
+  <p><strong>💡 试试：</strong></p>
+  <p>普通访问 → <code>example.html</code>（自动应用已保存的装修）</p>
+  <p>编辑模式 → <code>example.html?edit=1</code>（密码 admin123）</p>
+</div>
+
+<footer>
+  <span class="brand">Example Co.</span> · © <span class="year">2025</span> All rights reserved.
+</footer>
+
+<!-- ===== 核心：引入 + 配置 ===== -->
+<script src="https://unpkg.com/site-visual-editor@1/dist/site-visual-editor.min.js"></script>
+<script>
+SiteVisualEditor.start({
+  storageKey: 'example_build_v1',
+  password: 'admin123',
+  fields: [
+    { key: 'heroTitle', selector: 'h1.hero-title', label: '主标题', type: 'html' },
+    { key: 'heroLead',  selector: 'p.lead',       label: '副标题', type: 'html' },
+    { key: 'ctaText',   selector: 'a.cta',       label: '按钮文字', type: 'text' },
+    { key: 'brand',     selector: 'footer .brand',label: '页脚品牌', type: 'text' },
+    { key: 'year',      selector: 'footer .year', label: '版权年份', type: 'text' }
+  ]
+});
+</script>
+
+</body>
+</html>
